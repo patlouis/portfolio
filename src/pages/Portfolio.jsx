@@ -1,8 +1,10 @@
 import { Github, Linkedin } from "lucide-react";
+import Navbar from "../components/Navbar";
 
 export default function Portfolio() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-900 to-black text-gray-100">
+        <Navbar />
       {/* Hero Section */}
       <section className="max-w-6xl mx-auto px-6 py-28 text-center">
         <div className="flex justify-center mb-8">
