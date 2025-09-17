@@ -1,152 +1,200 @@
-import { Card, CardContent } from "../components/ui/Card";
-import { Button } from "../components/ui/Button";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
 
 export default function Portfolio() {
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900 px-6 py-12">
-      {/* Header */}
-      <header className="max-w-4xl mx-auto text-center mb-16">
-        <h1 className="text-4xl font-bold mb-4">Patrick Louis T. Rivera</h1>
-        <p className="text-lg text-gray-600 mb-6">
-          Software Developer • Full-Stack JavaScript • Fresh Graduate
-        </p>
-        <div className="flex justify-center gap-4">
-          <Button variant="outline" asChild>
-            <a href="mailto:patrickrivera.dev@gmail.com" className="flex gap-2">
-              <Mail className="w-4 h-4" /> Email
-            </a>
-          </Button>
-          <Button variant="outline" asChild>
-            <a
-              href="https://github.com/patlouis"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex gap-2"
-            >
-              <Github className="w-4 h-4" /> GitHub
-            </a>
-          </Button>
-          <Button variant="outline" asChild>
-            <a
-              href="https://linkedin.com/in/patrick-louis-t-rivera"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex gap-2"
-            >
-              <Linkedin className="w-4 h-4" /> LinkedIn
-            </a>
-          </Button>
+    <div className="min-h-screen bg-gradient-to-b from-gray-900 to-black text-gray-100">
+      {/* Hero Section */}
+      <section className="max-w-6xl mx-auto px-6 py-28 text-center">
+        <div className="flex justify-center mb-8">
+          <img
+            src="/profile.jpg"
+            alt="Patrick Rivera"
+            className="w-36 h-36 md:w-44 md:h-44 rounded-full shadow-lg object-cover"
+          />
         </div>
-      </header>
 
-      {/* Education */}
-      <section className="max-w-4xl mx-auto mb-16">
-        <h2 className="text-2xl font-semibold mb-6">Education</h2>
-        <Card>
-          <CardContent>
-            <h3 className="font-semibold">
-              University of Santo Tomas – Manila, PH
-            </h3>
-            <p className="text-sm text-gray-600 mb-2">
-              Bachelor of Science in Computer Science, Cum Laude (Aug. 2021 – June 2025)
-            </p>
-            <p className="text-gray-700">
-              Dean’s List: 2021–2022 (1st Term), 2023–2024 (2nd Term), 2024–2025 (1st & 2nd Term)
-            </p>
-            <p className="mt-2 text-sm text-gray-600">
-              Relevant Coursework: Data Structures and Algorithms, Software Engineering, Web Application Development, Database Management, Object Oriented Programming, Mobile Programming, Artificial Intelligence
-            </p>
-          </CardContent>
-        </Card>
+        <h1 className="text-4xl md:text-6xl font-extrabold mb-4">
+          Hi, I’m <span className="text-gray-500">Patrick Louis T. Rivera</span>
+        </h1>
+        <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10">
+          Full-Stack JavaScript Developer · Fresh Graduate · Lifelong Learner
+        </p>
+
+        <div className="flex flex-wrap justify-center gap-4">
+          <a
+            href="mailto:patrickrivera.dev@gmail.com"
+            className="px-6 py-3 rounded-lg bg-blue-500 hover:bg-blue-600 text-white font-medium transition"
+          >
+            Contact Me
+          </a>
+          <a
+            href="https://github.com/patlouis"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-6 py-3 rounded-lg border border-gray-600 hover:border-gray-400 transition flex items-center gap-2"
+          >
+            <Github className="w-5 h-5" /> GitHub
+          </a>
+          <a
+            href="https://linkedin.com/in/patrick-louis-t-rivera"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-6 py-3 rounded-lg border border-gray-600 hover:border-gray-400 transition flex items-center gap-2"
+          >
+            <Linkedin className="w-5 h-5" /> LinkedIn
+          </a>
+        </div>
       </section>
 
-      {/* Experience */}
-      <section className="max-w-4xl mx-auto mb-16">
-        <h2 className="text-2xl font-semibold mb-6">Experience</h2>
-        <Card>
-          <CardContent>
-            <h3 className="font-semibold">
-              Tech Developer Intern – Shoppable Business
-            </h3>
-            <p className="text-sm text-gray-600 mb-4">Feb. 2025 – May 2025 | Makati City, PH</p>
-            <ul className="list-disc list-inside text-gray-700 space-y-1">
-              <li>Created a reference implementation of Google Cloud Functions for Ingest</li>
-              <li>Built a Preact + Express + TypeScript boilerplate demonstrating SSR</li>
-              <li>Designed and implemented custom UI components for an open-source React UI library (FRUI)</li>
-              <li>Developed a NestJS integration example for Reactus, expanding backend compatibility</li>
-            </ul>
-          </CardContent>
-        </Card>
-      </section>
-
-      {/* Projects */}
-      <section className="max-w-6xl mx-auto mb-16">
-        <h2 className="text-2xl font-semibold mb-6 text-center">Projects</h2>
-        <div className="grid gap-6 md:grid-cols-2">
+      {/* Projects Section */}
+      <section className="max-w-6xl mx-auto px-6 py-20">
+        <h2 className="text-3xl font-bold mb-12 text-center">Featured Projects</h2>
+        <div className="grid gap-10 md:grid-cols-2">
           {[
             {
-              title: "Full-Stack E-Commerce Web Application",
-              desc: "Bookstore web app with product, order, and user management. Secure auth, REST APIs, responsive UI.",
-              tech: "React, Node.js, Express, MySQL, Tailwind CSS",
+              title: "E-Commerce Web App",
+              desc: "A bookstore web app with authentication, CRUD APIs, and responsive UI.",
+              tech: ["React", "Node.js", "Express", "MySQL", "Tailwind CSS"],
             },
             {
               title: "Employee Management System",
-              desc: "CRUD system for employees, departments, and projects with JWT auth and React dashboard.",
-              tech: "React, Node.js, Express, MySQL, Tailwind CSS",
+              desc: "CRUD system with departments, positions, and project management.",
+              tech: ["React", "Node.js", "Express", "MySQL", "Tailwind CSS"],
             },
             {
               title: "Product Management System",
-              desc: "CRUD app for products and categories with MySQL backend and React frontend.",
-              tech: "React, Node.js, Express, MySQL, Tailwind CSS",
+              desc: "Streamlined product & category management with secure backend.",
+              tech: ["React", "Node.js", "Express", "MySQL", "Tailwind CSS"],
             },
             {
-              title: "Skin Disease Image Classification",
-              desc: "Deep learning classifier for 10 skin diseases with RetinaNet benchmark accuracy of 83.75%.",
-              tech: "Python, TensorFlow, Keras, Scikit-learn",
+              title: "Skin Disease Classification",
+              desc: "Deep learning model classifying 10 skin diseases with 83.75% accuracy.",
+              tech: ["Python", "TensorFlow", "Keras"],
             },
           ].map((p, i) => (
-            <Card key={i}>
-              <CardContent>
-                <h3 className="font-semibold">{p.title}</h3>
-                <p className="text-gray-700 mb-2">{p.desc}</p>
-                <p className="text-sm text-gray-600">{p.tech}</p>
-              </CardContent>
-            </Card>
+            <div
+              key={i}
+              className="bg-gray-800 rounded-2xl p-6 shadow-md hover:shadow-lg transition"
+            >
+              <h3 className="text-xl font-semibold mb-2">{p.title}</h3>
+              <p className="text-gray-400 mb-4">{p.desc}</p>
+              <div className="flex flex-wrap gap-2">
+                {p.tech.map((t) => (
+                  <span
+                    key={t}
+                    className="bg-blue-500/20 text-blue-300 px-2 py-1 text-xs rounded-md"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </section>
 
-      {/* Skills */}
-      <section className="max-w-4xl mx-auto">
-        <h2 className="text-2xl font-semibold mb-6">Technical Skills</h2>
-        <Card>
-          <CardContent className="grid md:grid-cols-2 gap-4">
-            <div>
-              <h4 className="font-semibold mb-2">Languages</h4>
-              <p className="text-gray-700">
-                JavaScript, TypeScript, Python, Java, Kotlin, SQL, HTML/CSS
-              </p>
+      {/* Skills Section */}
+      <section className="max-w-5xl mx-auto px-6 py-20">
+        <h2 className="text-3xl font-bold mb-12 text-center">Skills</h2>
+        <div className="grid md:grid-cols-2 gap-12 text-sm">
+          {/* Languages */}
+          <div>
+            <h4 className="text-blue-400 font-semibold mb-3">Languages</h4>
+            <div className="flex flex-wrap gap-2">
+              {["JavaScript", "TypeScript", "Python", "Java", "Kotlin", "SQL", "HTML/CSS"].map(
+                (skill) => (
+                  <span
+                    key={skill}
+                    className="px-3 py-1 bg-yellow-500/20 text-yellow-300 rounded-md"
+                  >
+                    {skill}
+                  </span>
+                )
+              )}
             </div>
-            <div>
-              <h4 className="font-semibold mb-2">Databases</h4>
-              <p className="text-gray-700">MySQL, Firebase, MongoDB</p>
+          </div>
+
+          {/* Databases */}
+          <div>
+            <h4 className="text-blue-400 font-semibold mb-3">Databases</h4>
+            <div className="flex flex-wrap gap-2">
+              {["MySQL", "Firebase", "MongoDB"].map((skill) => (
+                <span
+                  key={skill}
+                  className="px-3 py-1 bg-green-500/20 text-green-300 rounded-md"
+                >
+                  {skill}
+                </span>
+              ))}
             </div>
-            <div>
-              <h4 className="font-semibold mb-2">Frameworks</h4>
-              <p className="text-gray-700">
-                React, Node.js, Express.js, NestJS, Bootstrap, Tailwind CSS
-              </p>
+          </div>
+
+          {/* Frameworks */}
+          <div>
+            <h4 className="text-blue-400 font-semibold mb-3">Frameworks</h4>
+            <div className="flex flex-wrap gap-2">
+              {["React", "Node.js", "Express.js", "NestJS", "Tailwind CSS", "Bootstrap"].map(
+                (skill) => (
+                  <span
+                    key={skill}
+                    className="px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded-md"
+                  >
+                    {skill}
+                  </span>
+                )
+              )}
             </div>
-            <div>
-              <h4 className="font-semibold mb-2">Libraries & Tools</h4>
-              <p className="text-gray-700">
-                Axios, React Router, JWT, Bcrypt, Material UI, TensorFlow, Keras, Scikit-learn, Git, VS Code, Postman
-              </p>
+          </div>
+
+          {/* Tools */}
+          <div>
+            <h4 className="text-blue-400 font-semibold mb-3">Libraries & Tools</h4>
+            <div className="flex flex-wrap gap-2">
+              {[
+                "Git",
+                "GitHub",
+                "VS Code",
+                "Vite",
+                "Postman",
+                "Google Cloud",
+                "TensorFlow",
+                "Keras",
+              ].map((skill) => (
+                <span
+                  key={skill}
+                  className="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-md"
+                >
+                  {skill}
+                </span>
+              ))}
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </section>
+
+      {/* Education & Experience Section */}
+      <section className="max-w-4xl mx-auto px-6 py-20">
+        <h2 className="text-3xl font-bold mb-12 text-center">Background</h2>
+        <div className="grid gap-12 text-center">
+          <div>
+            <h3 className="text-xl font-semibold">B.S. Computer Science</h3>
+            <p className="text-gray-400">University of Santo Tomas · Cum Laude</p>
+            <p className="text-sm text-gray-500">Dean’s List · 2021–2025 · Manila, PH</p>
+          </div>
+          <div>
+            <h3 className="text-xl font-semibold">Tech Developer Intern</h3>
+            <p className="text-gray-400">Shoppable Business · Feb–May 2025</p>
+            <p className="text-sm text-gray-500">
+              Worked on serverless frameworks, SSR boilerplates, and open-source React UI components.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="text-center py-8 border-t border-gray-800 text-gray-500 text-sm">
+        © {new Date().getFullYear()} Patrick Rivera · Built with React + Tailwind
+      </footer>
     </div>
   );
 }
